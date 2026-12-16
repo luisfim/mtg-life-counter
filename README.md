@@ -56,20 +56,6 @@ The dedicated build is a documented proposal with verified compilation. Display,
 
 See the [full installation guide, CLI commands, and Ubuntu troubleshooting](docs/INSTALL.md).
 
-## Controls
-
-The device boots directly into **MTG LIFE COUNTER**: Continue, New Game, Counter, Dice, and Settings.
-
-- **1–2 players:** the broad −/+ side regions adjust life; tap near the life total to open player details.
-- **3–4 players:** tap a life total to open details and make adjustments.
-- **Player details:** tap the name to change color. Commander damage and poison controls are below the life total.
-- **Center timer:** tap to advance the turn; hold to view statistics.
-- **Back:** briefly press BOOT. Holding it for at least 0.75 seconds uses the screen's contextual confirmation, or goes back on other screens.
-- **+1/+1 counter:** top increases both values, bottom decreases both, left increases power only, and right increases toughness only.
-- **Generic counter:** top increases and bottom decreases. Going back resets temporary counters.
-
-On the **SpotPear**, the right button remains a physical power control. It is not a Next button, and there is no two-button power gesture. The XIAO does not gain that power button through software; an optional physical switch must be included in the assembly.
-
 ## Development and tests
 
 ```bash
