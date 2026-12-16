@@ -1,0 +1,10 @@
+.DS_Store
+*.swp
+build/
+.build/
+*.bin
+*.elf
+*.map
+*.o
+*.d
+.vscode/

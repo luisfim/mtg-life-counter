@@ -1,0 +1,26 @@
+name: Tests and firmware build
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  native-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash tests/run.sh
+  esp32-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/setup-arduino-cli@v2
+      - name: Install pinned core and libraries
+        run: |
+          arduino-cli core update-index --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli core install esp32:esp32@3.3.12 --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli lib install 'Adafruit GFX Library@1.11.11' 'Adafruit GC9A01A@1.1.1' 'Adafruit BusIO@1.17.0'
+      - name: Compile both hardware profiles
+        run: |
+          for profile in 0 1; do
+            arduino-cli compile --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc,FlashSize=16M,PSRAM=opi,UploadSpeed=115200 --build-property "compiler.cpp.extra_flags=-DMTG_BOARD=$profile" firmware/MTGLifeCounter
+          done
