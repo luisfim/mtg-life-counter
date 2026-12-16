@@ -1,24 +1,24 @@
-# Validação da edição Magic-only
+# Standalone MTG edition validation
 
-## Compilação de referência
+## Reference compilation
 
-Arduino ESP32 core 3.3.12, Adafruit GFX 1.11.11, GC9A01A 1.1.1 e BusIO 1.17.0. Placa lógica ESP32S3 Dev Module, flash 16 MB, PSRAM OPI, CDC habilitado, tabela padrão de aplicativo de 1,2 MB.
+Arduino ESP32 core 3.3.12, Adafruit GFX 1.11.11, GC9A01A 1.1.1, and BusIO 1.17.0. Logical board: ESP32S3 Dev Module, 16 MB flash, OPI PSRAM, CDC enabled, and the default 1.2 MB application partition.
 
-| Perfil | Programa | Globais estáticas | Resultado local |
+| Profile | Program size | Static globals | Local result |
 |---|---:|---:|---|
-| 0 — SpotPear original | 396.043 bytes (30%) | 26.404 bytes (8%) | Compilação e link concluídos |
-| 1 — XIAO Plus proposto | 396.035 bytes (30%) | 26.404 bytes (8%) | Compilação e link concluídos |
+| 0 — Original SpotPear | 395,995 bytes (30%) | 26,404 bytes (8%) | Compilation and linking passed |
+| 1 — Proposed XIAO Plus | 395,987 bytes (30%) | 26,404 bytes (8%) | Compilation and linking passed |
 
-O framebuffer é alocado dinamicamente; os totais de globais não são o uso total da RAM em execução.
+The framebuffer is allocated dynamically; static-global totals are not the total runtime RAM footprint.
 
-## Testes em computador
+## Desktop tests
 
-`bash tests/run.sh` passou para os dois perfis. Cobertura: rodadas completas; ordem e orientação; vida negativa; comandante por origem/parceiro e desconto de vida; veneno acumulado; migração V2/V3 e checksum de saves; navegação de Magic sem jogos; cores preservadas ao longo de 56 turnos; pausa em menus; contadores temporários e reset ao voltar; animação do dado; configurações; limites das leituras de bateria.
+`bash tests/run.sh` passes for both profiles. Coverage includes complete rounds, clockwise order and orientation, negative life, per-source/per-partner commander damage and life reduction, accumulated poison, V2/V3 migration and save checksum, MTG-only navigation, colors preserved over 56 turns, paused menu timers, temporary counters and reset-on-back, dice animation, settings, and battery conversion boundaries.
 
-As imagens do README são renderizações por software da mesma interface C++, com valores ilustrativos. Não são fotos de uma montagem dedicada.
+README images are software renders of the same C++ interface, with illustrative values. They are not photographs of a dedicated hardware assembly.
 
-## Verificação física pendente
+## Physical verification still needed
 
-O contador original foi desenvolvido e usado num SpotPear. Esta edição separada, sem sons e sem os demais jogos, foi compilada e testada logicamente, mas ainda precisa de upload e verificação no aparelho. A montagem XIAO é uma proposta: precisa ser ligada e testada em bancada antes de ser apresentada como hardware validado.
+The original counter was developed and used on a SpotPear. This extracted edition without sounds or other games has been compiled and logically tested, but still needs an upload and hardware check. The XIAO build is a proposal and must be assembled and bench-tested before being described as validated hardware.
 
-Pendências concretas: correspondência das cores/orientação com a revisão do LCD; toque e backlight; leitura/calibração da bateria; carregamento e consumo; acesso aos botões; encaixe da carcaça. Não há promessa de autonomia em horas ou STL validado.
+Outstanding checks: color/orientation alignment with the actual LCD revision, touch and backlight, battery measurement/calibration, charging and power consumption, button access, and enclosure fit. No runtime-in-hours guarantee or validated STL is provided.

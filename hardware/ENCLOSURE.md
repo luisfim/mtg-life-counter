@@ -1,21 +1,21 @@
-# Carcaça
+# Enclosure
 
-## Opção pronta para adaptar
+## Off-the-shelf option to adapt
 
-Referência concreta: **Hammond 1591XXBSBK**, caixa ABS preta. Consulte o [desenho mecânico oficial](https://www.hammfg.com/part/1591XXBSBK) para a versão atual e medidas internas. Ela é uma alternativa retangular de prototipagem, não uma carcaça circular pronta para esse conjunto.
+A concrete reference is the **Hammond 1591XXBSBK** black ABS enclosure. Check the current [official mechanical drawing](https://www.hammfg.com/part/1591XXBSBK) and internal dimensions. It is a rectangular prototyping option, not a ready-made round case for this assembly.
 
-Serão necessários: abertura para a área visível e touch da tela; passagem USB-C; acesso ao BOOT ou botão externo; fixação das placas e isolamento da bateria. O formato dos suportes internos pode exigir adaptadores. O projeto não afirma que a tela encaixa nos suportes de fábrica.
+Provide openings for the visible display/touch area and USB-C, access to BOOT or an external button, internal board mounting, and battery insulation. Factory standoffs may require adapters; this project does not claim the display mounts directly to them.
 
-## Opção circular impressa em 3D
+## Custom round 3D-printed option
 
-Para repetir o visual do primeiro aparelho, desenhar uma carcaça específica para **XIAO ESP32-S3 Plus + Waveshare 1.28inch Touch LCD + bateria escolhida**. Use os desenhos mecânicos oficiais e as peças recebidas como referência.
+To reproduce the first device's appearance, design an enclosure specifically for **XIAO ESP32-S3 Plus + Waveshare 1.28inch Touch LCD + the selected battery**. Use official mechanical drawings and the received parts as references.
 
-Itens para conferir no desenho:
+Check the following:
 
-- Área visível do LCD: diâmetro de aproximadamente 32,4 mm; o vidro, o touch e a placa são maiores. Não dimensionar a caixa apenas pelas 1,28 polegadas.
-- Placa/flat da tela: conferir contorno, fixação e espaço para o cabo. Há dimensões diferentes em revisões/páginas do fabricante; medir a unidade real.
-- Bateria de referência Adafruit 1578: 29×36×4,75 mm, mais proteção, fios e conector. Reservar espaço sem comprimir ou prender a célula com parafusos.
-- Espaço da XIAO, conector USB, soldas e fios; acesso ao BOOT.
-- Tampa removível para manutenção e superfícies isolantes entre placas e bateria.
+- LCD visible area is approximately 32.4 mm in diameter; glass, touch panel, and PCB are larger. Do not size the enclosure from the 1.28-inch diagonal alone.
+- Confirm the actual display PCB/flex outline, mounting, and cable space. Manufacturer pages/revisions show different module dimensions; measure the received unit.
+- Reference Adafruit 1578 battery: 29×36×4.75 mm, plus protection, wires, and connector. Allow clearance without compressing the cell or placing screws through it.
+- Allow space for the XIAO, USB connector, solder joints, wiring, and BOOT access.
+- Use a removable lid and insulation between boards and battery.
 
-**Ainda não há STL validado neste repositório.** Não usamos um arquivo genérico como se tivesse encaixe garantido. Os arquivos STEP/DWG do [SpotPear](https://spotpear.com/wiki/ESP32-S3-N16R8-AI-DeepSeek-XiaoZhi-XiaGe-Qwen-DouBao-1.28-inch-Round-LCD-BOX-TouchScreen.html) são referências do produto original, não uma carcaça confirmada para a montagem XIAO.
+**No validated STL is included yet.** A generic model is not presented as a guaranteed fit. The [SpotPear STEP/DWG resources](https://spotpear.com/wiki/ESP32-S3-N16R8-AI-DeepSeek-XiaoZhi-XiaGe-Qwen-DouBao-1.28-inch-Round-LCD-BOX-TouchScreen.html) describe the original product; they are not a confirmed enclosure for the XIAO build.

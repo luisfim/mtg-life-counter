@@ -1,87 +1,87 @@
 # MTG Life Counter
 
-Contador de vidas de **Magic: The Gathering** para ESP32-S3, com tela touch circular de 1,28″ e interface em pixel art. Funciona com **1 a 4 jogadores**, sem celular, conta, conexão à internet ou serviço de IA.
+A standalone **Magic: The Gathering** life counter for ESP32-S3, featuring a round 1.28-inch touchscreen and a pixel-art interface. Supports **1–4 players**, with no phone, account, internet connection, or AI service required.
 
-![Telas do MTG Life Counter](docs/images/preview.png)
+![MTG Life Counter screens](docs/images/preview.png)
 
-## Vídeo de demonstração
+## Demo video
 
-**Em breve.** O espaço para o vídeo está reservado aqui.
+**Coming soon.** This space is reserved for the demonstration video.
 
-<!-- VIDEO_DEMO: substitua este comentário por [▶ Assistir à demonstração](URL_DO_SEU_VIDEO). -->
+<!-- VIDEO_DEMO: replace this comment with [▶ Watch the demo](YOUR_VIDEO_URL). -->
 
-## O que faz
+## Features
 
-- Vida inicial configurável: sugere 20 para 1–2 jogadores e 40 para 3–4.
-- Vida negativa e ajuste acelerado ao segurar −/+.
-- Dano de comandante por jogador de origem, com comandantes A/B separados; o dano também desconta vida. Destaque a partir de 21 da mesma origem.
-- Veneno em um único total por jogador, com destaque a partir de 10.
-- Roleta do primeiro lugar: o sorteado vira J1 e a ordem segue no sentido horário.
-- Relógios da partida, turno e jogador; a rodada só aumenta depois que todos jogaram. Menus pausam os relógios.
-- Cores de Magic: azul, verde, preto, branco, vermelho e cinza/incolor. Sorteio **somente no início da partida**; depois é possível mudar pelo nome do jogador.
-- Dados: moeda, d6, d20 e planar, com animação e resultado imediato ao escolher o tipo.
-- Contador genérico e contador de poder/resistência (+1/+1), ambos com valores negativos.
-- Partida salva na flash e opção de continuar.
-- Porcentagem estimada de bateria em todas as telas; escurecimento leve após 60 segundos, configurável.
+- Configurable starting life: defaults to 20 for 1–2 players and 40 for 3–4.
+- Negative life totals and accelerated adjustments while holding −/+.
+- Commander damage tracked separately by source player and commander A/B. Damage also reduces life; 21 damage from a single commander is highlighted.
+- One poison total per player, highlighted at 10 counters.
+- Starting-seat roulette: the selected seat becomes P1, followed by P2/P3/P4 clockwise.
+- Game, turn, and player timers. The round increases only after every player has taken a turn. Menus pause the timers.
+- Blue, green, black, white, red, and gray/colorless player colors. Colors are randomized **only when starting a new game**; tap a player's name to change their color later.
+- Animated coin, d6, d20, and planar die rolls; selecting a die starts the roll.
+- A generic counter and a power/toughness (+1/+1) counter, both supporting negative values.
+- Saved-game persistence with a Continue option.
+- Estimated battery percentage on every screen and optional gentle dimming after 60 seconds.
 
-Este repositório contém **somente o contador e as ferramentas de Magic**. Não inclui Genius, Magic 8 Ball, sons, microfone ou funções de assistente de IA.
+This repository contains **only the MTG life counter and its supporting tools**. It includes no other games, sound effects, microphone support, or AI assistant features. Documentation and on-device UI are in English.
 
-## Hardware: quatro partes principais
+## Hardware: four main parts
 
-O primeiro protótipo usa um **SpotPear ESP32-S3 Touch LCD 1.28 BOX N16R8** já montado. Ele tem recursos de áudio/IA que este firmware não utiliza. Para um aparelho dedicado, a proposta é separar os componentes:
+The original prototype uses a complete **SpotPear ESP32-S3 Touch LCD 1.28 BOX N16R8**. Its audio and AI-oriented hardware are not used by this firmware. A dedicated device can instead be assembled from separate components:
 
-| Parte | Peça sugerida para montagem dedicada | Situação |
+| Part | Suggested dedicated-build component | Status |
 |---|---|---|
-| Microcontrolador | **Seeed Studio XIAO ESP32-S3 Plus**, 16 MB flash / 8 MB PSRAM, com carregamento de bateria por USB-C | Perfil de firmware incluído; montagem física ainda não validada |
-| Tela | **Waveshare 1.28inch Touch LCD**, 240×240, GC9A01 + CST816S, SPI + I²C | Modelo específico com touch; não confundir com a versão sem touch |
-| Bateria | **Adafruit 1578**, LiPo protegida 3,7 V / 500 mAh, 29×36×4,75 mm, ou equivalente de fabricante confiável | Sugestão para a montagem dedicada; não é identificação da bateria original SpotPear |
-| Carcaça | **Hammond 1591XXBSBK**, caixa ABS preta, como alternativa pronta para adaptar; ou carcaça circular impressa em 3D sob medida | Requer abertura para tela/USB e fixação interna; não é uma reposição direta da carcaça SpotPear |
+| Microcontroller | **Seeed Studio XIAO ESP32-S3 Plus**, 16 MB flash / 8 MB PSRAM, with USB-C battery charging | Firmware profile included; physical assembly not yet validated |
+| Display | **Waveshare 1.28inch Touch LCD**, 240×240, GC9A01 + CST816S, SPI + I²C | Choose the touch model, not the non-touch LCD module |
+| Battery | **Adafruit 1578**, protected 3.7 V / 500 mAh LiPo, 29×36×4.75 mm, or a compatible reputable alternative | Dedicated-build suggestion, not an identification of the original SpotPear battery |
+| Enclosure | **Hammond 1591XXBSBK**, a black ABS project box to adapt, or a custom round 3D-printed enclosure | Requires display/USB openings and internal mounting; not a drop-in SpotPear replacement |
 
-Também são necessários fios, fixadores e dois resistores de 100 kΩ para medir a bateria na montagem XIAO. Um botão externo de voltar e uma chave física de energia são opcionais; o BOOT da placa pode ser usado para voltar.
+Wires, mounting hardware, and two 100 kΩ resistors for XIAO battery sensing are also needed. An external Back button and a physical battery power switch are optional; the board's BOOT button can serve as Back.
 
-**Lista completa, links e alternativas:** [hardware/BOM.md](hardware/BOM.md). **Ligações:** [hardware/WIRING.md](hardware/WIRING.md). **Carcaça:** [hardware/ENCLOSURE.md](hardware/ENCLOSURE.md).
+See the [parts list, links, and alternatives](hardware/BOM.md), [wiring tables](hardware/WIRING.md), and [enclosure guidance](hardware/ENCLOSURE.md).
 
-A montagem dedicada é uma proposta documentada, com compilação verificada. Ainda precisa de montagem e teste de tela, touch, orientação, bateria e encaixe. O firmware foi extraído do contador desenvolvido para o SpotPear; esta edição sem som também precisa ser enviada ao aparelho para validação física.
+The dedicated build is a documented proposal with verified compilation. Display, touch, orientation, battery readings, and enclosure fit still need physical testing. The firmware was extracted from the counter developed for the SpotPear; this standalone sound-free edition also needs an upload and hardware check.
 
-## Instalar no Arduino IDE 2
+## Install with Arduino IDE 2
 
-1. Baixe o repositório em **Code → Download ZIP** e extraia.
-2. Abra `firmware/MTGLifeCounter/MTGLifeCounter.ino`. Mantenha os outros arquivos da pasta juntos.
-3. Em **Boards Manager**, instale `esp32 by Espressif Systems` **3.3.12**.
-4. Em **Library Manager**, instale `Adafruit GFX Library` **1.11.11**, `Adafruit GC9A01A` **1.1.1** e `Adafruit BusIO` **1.17.0**.
-5. Escolha o perfil em `BoardConfig.h`: `MTG_BOARD 0` para o SpotPear original, `MTG_BOARD 1` para a montagem XIAO descrita nas ligações. O padrão é **0**.
-6. Em **Tools**, use **ESP32S3 Dev Module**, **USB CDC On Boot: Enabled**, **USB Mode: Hardware CDC and JTAG**, **Flash Size: 16MB (128Mb)**, **PSRAM: OPI PSRAM** e **Upload Speed: 115200**. O código usa GPIOs explícitos também na montagem XIAO; essas são as opções usadas nas compilações de referência.
-7. Preserve o **Partition Scheme** anterior e deixe **Erase All Flash Before Sketch Upload: Disabled** para manter a partida. A compilação de referência usa a tabela padrão de 1,2 MB para o aplicativo, que é suficiente.
-8. Selecione **Tools → Port** e clique **Upload**. Upload já inclui a compilação.
+1. Download the repository using **Code → Download ZIP**, then extract it.
+2. Open `firmware/MTGLifeCounter/MTGLifeCounter.ino`. Keep all files in that sketch folder together.
+3. In **Boards Manager**, install `esp32 by Espressif Systems` **3.3.12**.
+4. In **Library Manager**, install `Adafruit GFX Library` **1.11.11**, `Adafruit GC9A01A` **1.1.1**, and `Adafruit BusIO` **1.17.0**.
+5. Select the profile in `BoardConfig.h`: `MTG_BOARD 0` for the original SpotPear, or `MTG_BOARD 1` for the documented XIAO build. The default is **0**.
+6. Under **Tools**, select **ESP32S3 Dev Module**, **USB CDC On Boot: Enabled**, **USB Mode: Hardware CDC and JTAG**, **Flash Size: 16MB (128Mb)**, **PSRAM: OPI PSRAM**, and **Upload Speed: 115200**. The firmware sets GPIOs explicitly for both profiles; these are the reference compilation settings.
+7. Keep the previous **Partition Scheme** and set **Erase All Flash Before Sketch Upload: Disabled** to preserve saves. The reference build uses the default 1.2 MB application partition, which is sufficient.
+8. Select **Tools → Port** and click **Upload**. Upload automatically compiles the sketch.
 
-[Guia completo, CLI e solução de erros no Ubuntu](docs/INSTALL.md).
+See the [full installation guide, CLI commands, and Ubuntu troubleshooting](docs/INSTALL.md).
 
-## Usar
+## Controls
 
-Ao ligar, o aparelho entra diretamente no menu **MTG LIFE COUNTER**: continuar, nova partida, contador, dados e configurações.
+The device boots directly into **MTG LIFE COUNTER**: Continue, New Game, Counter, Dice, and Settings.
 
-- **1–2 jogadores:** as regiões laterais −/+ ajustam vida; perto do número abre os detalhes.
-- **3–4 jogadores:** toque na vida para abrir os detalhes e ajustar.
-- **Detalhes:** toque no nome para mudar a cor; comandante e veneno ficam abaixo da vida.
-- **Relógio central:** toque para passar o turno; segure para estatísticas.
-- **Voltar:** pressione brevemente o botão BOOT. Pressão de pelo menos 0,75 s usa a confirmação prevista para a tela, ou volta nas demais telas.
-- **Contador +1/+1:** em cima aumenta ambos; embaixo diminui ambos; esquerda aumenta só poder e direita só resistência.
-- **Contador genérico:** em cima aumenta, embaixo diminui. Voltar reinicia os contadores temporários.
+- **1–2 players:** the broad −/+ side regions adjust life; tap near the life total to open player details.
+- **3–4 players:** tap a life total to open details and make adjustments.
+- **Player details:** tap the name to change color. Commander damage and poison controls are below the life total.
+- **Center timer:** tap to advance the turn; hold to view statistics.
+- **Back:** briefly press BOOT. Holding it for at least 0.75 seconds uses the screen's contextual confirmation, or goes back on other screens.
+- **+1/+1 counter:** top increases both values, bottom decreases both, left increases power only, and right increases toughness only.
+- **Generic counter:** top increases and bottom decreases. Going back resets temporary counters.
 
-O botão direito do **SpotPear** continua sendo energia física: não vira “avançar” e não existe comando conjunto dos dois botões. A placa XIAO não ganha esse botão por software; uma chave física opcional deve ser prevista na montagem.
+On the **SpotPear**, the right button remains a physical power control. It is not a Next button, and there is no two-button power gesture. The XIAO does not gain that power button through software; an optional physical switch must be included in the assembly.
 
-## Desenvolvimento e testes
+## Development and tests
 
 ```bash
 bash tests/run.sh
 ```
 
-Os testes verificam regras de vida, comandante, veneno, rodadas, migração de partidas, orientação, navegação, contadores, dados e bateria. Há CI com testes nativos e compilação para os dois perfis.
+Tests cover life, commander damage, poison, rounds, save migration, orientation, navigation, counters, dice, and battery conversion. CI runs native tests and compiles both hardware profiles.
 
-O formato de partida `match-v4` e o namespace `magic-v2` foram mantidos, com importação V2/V3. Vida/dano são salvos ao terminar uma alteração e ao abrir menus; os relógios são salvos periodicamente a cada 30 s durante a partida. Um corte de energia pode perder esse último intervalo de tempo.
+The `match-v4` save format and `magic-v2` namespace are preserved, including V2/V3 migration. Life/damage changes are saved when an adjustment ends and when entering menus; active-game timers are saved every 30 seconds. A sudden power cut can lose that last interval of timer progress.
 
-Veja [a estrutura do projeto](docs/ARCHITECTURE.md) e [a validação](docs/VALIDATION.md). A bateria usa uma estimativa por tensão, não um medidor dedicado de carga; a autonomia real ainda precisa ser medida.
+See [architecture](docs/ARCHITECTURE.md) and [validation](docs/VALIDATION.md). Battery percentage is a voltage-based estimate, not a dedicated fuel-gauge reading; real battery runtime has not been measured.
 
-## Licença
+## License
 
-[GPL-3.0](LICENSE). Bibliotecas de terceiros mantêm suas licenças e são instaladas separadamente. Projeto independente de fã, sem vínculo com Wizards of the Coast, SpotPear, Seeed Studio ou Waveshare.
+[GPL-3.0](LICENSE). Third-party libraries retain their own licenses and are installed separately. This is an independent fan project, not affiliated with Wizards of the Coast, SpotPear, Seeed Studio, or Waveshare.

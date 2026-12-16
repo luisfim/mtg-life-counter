@@ -133,7 +133,7 @@ void drawMain(int highlight=-1){
     }
     int rotation=playerFacing(match,p),dx,dy;
     rotatedOffset(rotation,0,match.players==1?-39:-26,dx,dy);
-    rotatedLabel(r.cx+dx,r.cy+dy,"J"+String(p+1),1,PAPER,rotation);
+    rotatedLabel(r.cx+dx,r.cy+dy,"P"+String(p+1),1,PAPER,rotation);
     String life=String(match.life[p]);int size=match.players<=2?4:3;
     if(match.players==1)size=6;else if(match.players==3&&r.w>200)size=4;
     int available=match.players==1?84:match.players==2?80:r.w<200?92:126;
@@ -151,25 +151,25 @@ void drawMain(int highlight=-1){
   bool heldClock=finger&&pressed==1&&onClock(match.players,tx,ty);
   if(match.players==1){
     fb.fillRoundRect(50,164,140,44,12,heldClock?0x4208:INK);
-    label(120,177,"JOGO "+elapsedText(match.gameMs),1);
-    label(120,195,"T"+String(match.roundNumber)+"  "+elapsedText(match.turnMs),1);
+    label(120,177,"GAME "+elapsedText(match.gameMs),1);
+    label(120,195,"R"+String(match.roundNumber)+"  "+elapsedText(match.turnMs),1);
     if(!saveOK)fb.fillRect(118,202,4,3,0xf800);
     return;
   }
   fb.fillCircle(cx,cy,34,heldClock?0x4208:INK);fb.drawCircle(cx,cy,34,PAPER);
-  label(cx,cy-20,"JOGO",1);label(cx,cy-8,elapsedText(match.gameMs),1);
-  label(cx,cy+6,"T"+String(match.roundNumber),1);label(cx,cy+19,elapsedText(match.turnMs),1);
+  label(cx,cy-20,"GAME",1);label(cx,cy-8,elapsedText(match.gameMs),1);
+  label(cx,cy+6,"R"+String(match.roundNumber),1);label(cx,cy+19,elapsedText(match.turnMs),1);
   if(!saveOK)fb.fillRect(cx-2,cy+29,4,3,0xf800);
 }
 void draw(){
   fb.fillScreen(INK);targetN=0;
   switch(view){
   case View::Home:
-    pageTitle("MTG LIFE COUNTER");ui(10,43,54,154,27,"CONTINUAR",hasMatch?0x03cc:0x1082,1);
-    ui(11,43,87,154,27,"NOVA PARTIDA",0x2945,1);ui(730,43,120,154,27,"CONTADOR",0x2945,1);
-    ui(12,43,157,73,28,"DADOS",0x2945,1);ui(13,124,157,73,28,"CONFIG",0x2945,1);break;
+    pageTitle("MTG LIFE COUNTER");ui(10,43,54,154,27,"CONTINUE",hasMatch?0x03cc:0x1082,1);
+    ui(11,43,87,154,27,"NEW GAME",0x2945,1);ui(730,43,120,154,27,"COUNTER",0x2945,1);
+    ui(12,43,157,73,28,"DICE",0x2945,1);ui(13,124,157,73,28,"SETTINGS",0x2945,1);break;
   case View::CounterMenu:
-    pageTitle("CONTADORES");ui(731,43,70,154,46,"+1/+1",0x2945,2);ui(732,43,135,154,46,"CONTADOR",0x2945,1);break;
+    pageTitle("COUNTERS");ui(731,43,70,154,46,"+1/+1",0x2945,2);ui(732,43,135,154,46,"COUNTER",0x2945,1);break;
   case View::PairCounter:{
     String value=(powerCount>=0?String("+"):String(""))+String(powerCount)+"/"+(toughCount>=0?String("+"):String(""))+String(toughCount);
     int size=7;while(size>1&&value.length()*6*size>215)size--;label(120,120,value,size);break;}
@@ -179,37 +179,37 @@ void draw(){
     fb.setTextColor(PAPER);fb.setTextSize(size);fb.setTextWrap(false);
     fb.setCursor(120-((int)value.length()*6-1)*size/2,120-7*size/2);fb.print(value);break;}
   case View::ConfirmNew:
-    pageTitle("NOVA PARTIDA?");label(120,71,"Substitui a partida",1);label(120,89,"salva ao iniciar",1);
-    ui(14,53,116,134,35,"SIM",0x03cc);ui(0,53,165,134,31,"CANCELAR",0x2945,1);break;
+    pageTitle("NEW GAME?");label(120,71,"Replaces your saved",1);label(120,89,"game when you start",1);
+    ui(14,53,116,134,35,"YES",0x03cc);ui(0,53,165,134,31,"CANCEL",0x2945,1);break;
   case View::Players:
-    pageTitle("JOGADORES");label(120,81,String(draftPlayers),5);
-    ui(15,44,119,62,36,"-");ui(16,134,119,62,36,"+");ui(17,60,169,120,30,"PROXIMO",0x03cc,1);backUi();break;
+    pageTitle("PLAYERS");label(120,81,String(draftPlayers),5);
+    ui(15,44,119,62,36,"-");ui(16,134,119,62,36,"+");ui(17,60,169,120,30,"NEXT",0x03cc,1);backUi();break;
   case View::InitialLife:
-    pageTitle("VIDA INICIAL");label(120,74,String(draftLife),4);
+    pageTitle("STARTING LIFE");label(120,74,String(draftLife),4);
     ui(30,39,103,68,31,"-");ui(31,133,103,68,31,"+");
     ui(32,33,144,52,25,"20",0x2945,1);ui(33,94,144,52,25,"30",0x2945,1);ui(34,155,144,52,25,"40",0x2945,1);
-    ui(35,66,179,108,27,"INICIAR",0x03cc,1);backUi();break;
+    ui(35,66,179,108,27,"START",0x03cc,1);backUi();break;
   case View::Roulette:
     drawMain(rouletteSeat);targetN=0;
     fb.fillCircle(120,120,34,INK);fb.drawCircle(120,120,34,PAPER);
-    label(120,107,rouletteStep==rouletteSteps?"COMECA":"SORTEIO",1);
-    label(120,131,"J"+String(rouletteSeat+1),2);break;
+    label(120,107,rouletteStep==rouletteSteps?"STARTS":"DRAW",1);
+    label(120,131,"P"+String(rouletteSeat+1),2);break;
   case View::Main:drawMain();break;
   case View::Player:
     fb.fillScreen(shade(colorPalette[match.color[selected]],12));
-    targets[targetN++]={46,45,28,150,35};label(120,43,"JOGADOR "+String(selected+1),2);
+    targets[targetN++]={46,45,28,150,35};label(120,43,"PLAYER "+String(selected+1),2);
     ui(42,-1,76,71,69,"-",0x2945,3);ui(43,170,76,71,69,"+",0x2945,3);
     {String v=String(match.life[selected]);int z=5;while(z>1&&v.length()*6*z>88)z--;label(120,110,v,z);}
-    ui(40,30,158,180,30,"COMANDANTE",commanderLimit(match,selected)?0x9000:0x2945,1);
-    ui(41,47,195,146,26,"VENENO: "+String(poisonTotal(match,selected)),poisonTotal(match,selected)>=10?0x9000:0x2945,1);break;
+    ui(40,30,158,180,30,"COMMANDER",commanderLimit(match,selected)?0x9000:0x2945,1);
+    ui(41,47,195,146,26,"POISON: "+String(poisonTotal(match,selected)),poisonTotal(match,selected)>=10?0x9000:0x2945,1);break;
   case View::Colors:{
-    pageTitle("COR J"+String(selected+1));const char* names[]={"AZUL","VERDE","PRETO","BRANCO","VERMELHO","INCOLOR"};
+    pageTitle("COLOR P"+String(selected+1));const char* names[]={"BLUE","GREEN","BLACK","WHITE","RED","COLORLESS"};
     for(int i=0;i<6;i++){int x=i%2?125:30,y=59+(i/2)*46;ui(60+i,x,y,85,38,"",colorPalette[i],1);label(x+42,y+19,names[i],1,i==3?INK:PAPER);}break;}
   case View::Sources:{
-    pageTitle("DANO DE COMANDANTE");int row=0;
+    pageTitle("COMMANDER DAMAGE");int row=0;
     for(int q=0;q<sourceCount(match);q++){
       if(match.players>1&&q==selected)continue;
-      String name=match.players==1?"ORIGEM "+String(q+1):"JOGADOR "+String(q+1);
+      String name=match.players==1?"SOURCE "+String(q+1):"PLAYER "+String(q+1);
       name+=": "+String(match.commander[selected][q][0]);
       if(match.commander[selected][q][1])name+="/"+String(match.commander[selected][q][1]);
       bool limit=match.commander[selected][q][0]>=21||match.commander[selected][q][1]>=21;
@@ -217,34 +217,34 @@ void draw(){
     }
     backUi();break;}
   case View::Counter:{
-    pageTitle(poisonMode?"VENENO J"+String(selected+1):String("CMD ")+(match.players==1?"O":"J")+String(source+1));
+    pageTitle(poisonMode?"POISON P"+String(selected+1):String("CMD ")+(match.players==1?"S":"P")+String(source+1));
     int count=poisonMode?match.poison[selected]:match.commander[selected][source][commanderId];
     label(120,75,String(count),4,count>=(poisonMode?10:21)?0xf980:PAPER);
-    if(poisonMode)label(120,108,count>=10?"10+ VENENO":"LIMITE: 10",1);
-    else ui(51,70,98,100,26,"COMANDANTE "+String(commanderId?'B':'A'),0x2945,1);
+    if(poisonMode)label(120,108,count>=10?"10+ POISON":"LIMIT: 10",1);
+    else ui(51,70,98,100,26,"COMMANDER "+String(commanderId?'B':'A'),0x2945,1);
     ui(52,40,136,65,38,"-");ui(53,135,136,65,38,"+");
-    if(!poisonMode)label(120,189,count>=21?"21+ DESTE COMANDANTE":"Dano tambem reduz a vida",1);
+    if(!poisonMode)label(120,189,count>=21?"21+ FROM THIS COMMANDER":"Damage also reduces life",1);
     backUi();break;}
   case View::Dice:{
-    pageTitle("DADOS");const char* names[]={"MOEDA","D6","D20","PLANAR"};
+    pageTitle("DICE");const char* names[]={"COIN","D6","D20","PLANAR"};
     for(int i=0;i<4;i++)ui(90+i,(i%2)?126:35,(i/2)?91:51,79,30,names[i],die==i?0x03cc:0x2945,1);
     label(120,156,dieResult,dieResult.length()>8?1:3);backUi();break;}
   case View::Settings:
-    pageTitle("CONFIG");label(120,80,"Brilho: "+String(brightness)+"%",1);
+    pageTitle("SETTINGS");label(120,80,"Brightness: "+String(brightness)+"%",1);
     ui(113,47,104,55,35,"-");ui(114,138,104,55,35,"+");
     ui(115,43,165,154,28,autoDim?"DIM 60s: ON":"DIM 60s: OFF",0x2945,1);break;
   case View::Stats:
-    pageTitle("TEMPOS / TURNOS");label(120,55,"Partida "+elapsedText(match.gameMs),1);label(120,76,"Rodada "+String(match.roundNumber),1);
-    label(120,111,"J"+String(statsPlayer+1),2);
-    label(120,138,"Tempo: "+elapsedText(match.playerMs[statsPlayer]),1);label(120,159,"Turnos iniciados: "+String(match.turns[statsPlayer]),1);
+    pageTitle("TIMES / TURNS");label(120,55,"Game "+elapsedText(match.gameMs),1);label(120,76,"Round "+String(match.roundNumber),1);
+    label(120,111,"P"+String(statsPlayer+1),2);
+    label(120,138,"Time: "+elapsedText(match.playerMs[statsPlayer]),1);label(120,159,"Turns started: "+String(match.turns[statsPlayer]),1);
     ui(121,44,178,56,25,"<",0x2945,1);ui(122,140,178,56,25,">",0x2945,1);backUi();break;
   }
   drawBattery();circularMask();present();redraw=false;lastPaint=millis();
 }
 String dieValue(){
- if(die==0)return rng(2)?"CARA":"COROA";
+ if(die==0)return rng(2)?"HEADS":"TAILS";
  if(die==1)return String(rng(6)+1);if(die==2)return String(rng(20)+1);
- int n=rng(6);return n<4?"VAZIO":n==4?"CAOS":"PLANESWALK";
+ int n=rng(6);return n<4?"EMPTY":n==4?"CHAOS":"PLANESWALK";
 }
 void roll(){
  if(dieAnimating)return;dieFinal=dieValue();dieResult="...";dieAnimating=true;dieAt=millis();animFrameAt=0;

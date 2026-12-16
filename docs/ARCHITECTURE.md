@@ -1,17 +1,17 @@
-# Organização do código
+# Architecture
 
-- `firmware/MTGLifeCounter/MTGLifeCounter.ino`: entrada Arduino.
-- `MagicApp.h`: navegação, telas, gestos, relógios e persistência.
-- `MagicCore.h`: regras e formato da partida; independente do Arduino.
-- `Migration.h`, `LegacyV2.h`, `LegacyV3.h`: importação de partidas anteriores.
-- `BoardConfig.h`: pinos e diferenças entre SpotPear e montagem XIAO.
-- `Hardware.h`: LCD, framebuffer, touch e controle do backlight.
-- `Battery.h`: leitura e conversão aproximada para porcentagem.
-- `tests/`: regras e integração em computador, com substitutos das APIs de hardware.
-- `hardware/`: peças, fiação, alimentação e opções de carcaça.
+- `firmware/MTGLifeCounter/MTGLifeCounter.ino`: Arduino entry point.
+- `MagicApp.h`: navigation, screens, gestures, timers, and persistence.
+- `MagicCore.h`: game rules and saved-match format, independent of Arduino.
+- `Migration.h`, `LegacyV2.h`, `LegacyV3.h`: migration from earlier saves.
+- `BoardConfig.h`: pin assignments and SpotPear/XIAO profile differences.
+- `Hardware.h`: LCD, framebuffer, touch, and backlight control.
+- `Battery.h`: ADC sampling and approximate percentage conversion.
+- `tests/`: desktop rules/integration tests with hardware API substitutes.
+- `hardware/`: components, wiring, power, and enclosure options.
 
-A interface usa Adafruit GFX e um framebuffer RGB565 de 240×240. Texto padrão bitmap, sem fontes remotas. A paleta usa o perfil de cores do GC9A01 do protótipo; revisão da tela e MADCTL podem exigir alinhamento físico na montagem dedicada.
+The interface uses Adafruit GFX and a 240×240 RGB565 framebuffer with the built-in bitmap font. No remote fonts are used. The palette follows the prototype's GC9A01 color profile; panel revision and MADCTL may require physical alignment on the dedicated build.
 
-Relógios avançam somente em `View::Main`. Dado usa uma animação não bloqueante de 560 ms. Valores temporários dos contadores não são salvos; a partida usa NVS com checksum FNV para detectar alterações acidentais (não é um mecanismo criptográfico).
+Timers advance only in `View::Main`. Dice use a nonblocking 560 ms animation. Temporary counters are not persisted. Games use NVS and an FNV checksum to detect accidental data changes; the checksum is not a cryptographic security mechanism.
 
-Não há rede, contas, credenciais, coleta de dados, áudio, conteúdo de anime/jogos ou recursos de IA nesta edição.
+This edition contains no networking, accounts, credentials, data collection, audio, third-party entertainment clips, or AI features.

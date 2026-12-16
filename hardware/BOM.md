@@ -1,42 +1,42 @@
-# Peças e sugestões
+# Bill of materials and alternatives
 
-## Montagem dedicada proposta
+## Proposed dedicated build
 
-Estes são modelos específicos sugeridos, e não peças retiradas do aparelho original. Não há compromisso de encaixe com a carcaça SpotPear.
+These are specific suggested components, not parts removed from the original device. Compatibility with the SpotPear enclosure is not implied.
 
-| Qtde. | Peça exata / especificação | Link de referência | Observação |
+| Qty. | Exact component / specification | Reference | Notes |
 |---|---|---|---|
-| 1 | Seeed Studio **XIAO ESP32-S3 Plus** | [Documentação oficial](https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/) | Plus tem 16 MB flash e 8 MB PSRAM. Não comprar a versão Sense pensando que é o mesmo modelo. Carregamento LiPo integrado. |
-| 1 | Waveshare **1.28inch Touch LCD** | [Produto oficial](https://www.waveshare.com/product/1.28inch-touch-lcd.htm) | 240×240; GC9A01; CST816S. A versão apenas “LCD Module” pode não ter toque. |
-| 1 | Adafruit **1578**, LiPo 3,7 V / 500 mAh com proteção | [Produto e dimensões](https://www.adafruit.com/product/1578) | 29×36×4,75 mm; conector JST-PH de dois pinos. XIAO usa pads de bateria: será necessário cabo/conector compatível, respeitando a polaridade. |
-| 1 | Hammond **1591XXBSBK**, caixa ABS preta | [Produto e desenho mecânico](https://www.hammfg.com/part/1591XXBSBK) | Alternativa retangular para prototipagem. Requer usinagem/recorte e fixação; conferir desenho mecânico atual antes de comprar. |
-| 2 | Resistor **100 kΩ**, 1%, ≥1/8 W | Componente comum | Divisor externo de bateria 1:2 ligado ao GPIO10; não ligar BAT+ diretamente ao ADC. |
-| Conforme montagem | Fios flexíveis, isolamento e fixadores | — | USB-C com dados para programar. A tela deve receber 3V3 na ligação proposta. |
-| Opcional | Botão momentâneo normalmente aberto | — | Entre GPIO0 e GND, em paralelo ao BOOT; facilita acesso pela carcaça. |
-| Opcional | Chave SPST para bateria | — | Entre bateria e alimentação da placa. Com USB ligado, a placa pode continuar alimentada. Prever acesso ao carregamento; não improvisar circuito de carga. |
+| 1 | Seeed Studio **XIAO ESP32-S3 Plus** | [Official documentation](https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/) | Plus has 16 MB flash and 8 MB PSRAM, with built-in LiPo charging. The Sense model is different. |
+| 1 | Waveshare **1.28inch Touch LCD** | [Official product](https://www.waveshare.com/product/1.28inch-touch-lcd.htm) | 240×240; GC9A01; CST816S. A product named only “LCD Module” may lack touch. |
+| 1 | Adafruit **1578**, protected 3.7 V / 500 mAh LiPo | [Product and dimensions](https://www.adafruit.com/product/1578) | 29×36×4.75 mm; 2-pin JST-PH connector. XIAO uses battery pads, so provide suitable wiring/connector and verify polarity. |
+| 1 | Hammond **1591XXBSBK**, black ABS enclosure | [Product and mechanical drawing](https://www.hammfg.com/part/1591XXBSBK) | A rectangular prototyping option. Cutouts and mounting are required; consult the current drawing before purchase. |
+| 2 | **100 kΩ** resistor, 1%, ≥1/8 W | Common electronic component | External 1:2 battery divider for GPIO10. Never connect BAT+ directly to an ADC. |
+| As needed | Flexible wire, insulation, and mounting hardware | — | A data-capable USB-C cable is needed for programming. The proposed display connection uses 3V3. |
+| Optional | Normally-open momentary button | — | Between GPIO0 and GND, in parallel with BOOT, for easier enclosure access. |
+| Optional | Battery SPST switch | — | Between battery and board power. USB may keep the device powered when the battery switch is off. Account for charging access. |
 
-Não é necessário alto-falante, microfone, ES8311, amplificador ou placa de IA. Não estimamos um custo total: preço, entrega e impostos dependem dos fornecedores.
+No speaker, microphone, ES8311 codec, amplifier, or AI board is required. No total price is quoted because supplier pricing, delivery, and taxes vary.
 
-## Alternativas
+## Alternatives
 
-- **Bateria:** outra LiPo protegida de uma célula, 3,7 V nominal / 4,2 V máxima, cuja corrente de carga e dimensões sejam compatíveis com a placa e a caixa. Capacidade maior pode aumentar o volume necessário; não há estimativa de horas de autonomia validada.
-- **Carcaça:** impressão 3D sob medida para os modelos escolhidos. Uma caixa circular mantém a aparência do primeiro protótipo, mas precisa de desenho e conferência mecânica próprios. Veja [ENCLOSURE.md](ENCLOSURE.md).
-- **ESP32-S3 DevKit N16R8:** possível alternativa de bancada, mas não tem necessariamente carregador de bateria. Não usar a fiação do XIAO sem adaptar `BoardConfig.h` e a alimentação.
-- **Tela de outro fabricante:** confirmar GC9A01, CST816, resolução, tensão, pinos e polaridade do backlight. Mesmo controlador não garante o mesmo flat cable ou encaixe.
+- **Battery:** a reputable protected single-cell LiPo, 3.7 V nominal / 4.2 V maximum, with suitable charging limits and dimensions. Larger capacity may require a larger enclosure. Runtime in hours has not been validated.
+- **Enclosure:** a custom 3D-printed design for the selected components. A round case can reproduce the first prototype's appearance, but needs its own mechanical design and fit checks. See [ENCLOSURE.md](ENCLOSURE.md).
+- **ESP32-S3 DevKit N16R8:** a possible bench alternative, but it may not include battery charging. Adapt `BoardConfig.h` and power circuitry rather than copying the XIAO wiring unchanged.
+- **Other display:** verify GC9A01/CST816 compatibility, resolution, supply voltage, pinout, and backlight polarity. Matching controllers do not guarantee matching flex cables or enclosure fit.
 
-## Aparelho de referência existente
+## Existing reference device
 
-**SpotPear ESP32-S3-Touch-LCD-1.28-BOX-THIN-Bat-Touch / N16R8**, vendido também como “DeepSeek AI Voice Chat Robot BOX ... For XiaoZhi”. O firmware não depende das funções de IA do produto.
+**SpotPear ESP32-S3-Touch-LCD-1.28-BOX-THIN-Bat-Touch / N16R8**, also advertised as “DeepSeek AI Voice Chat Robot BOX ... For XiaoZhi”. This firmware does not depend on its AI features.
 
-O esquema do fabricante identifica ESP32-S3R8, flash W25Q128, LCD 1.28inch Touch, codec ES8311, amplificador NS4150B, carregador PL4054 e controle SAM8108. Os circuitos estão integrados à placa. A capacidade, modelo comercial e medidas da bateria instalada no aparelho do autor não foram confirmados; a Adafruit 1578 não está sendo indicada como reposição direta.
+The manufacturer's schematic identifies ESP32-S3R8, W25Q128 flash, a 1.28inch Touch LCD, ES8311 codec, NS4150B amplifier, PL4054 charger, and SAM8108 power control. These circuits are integrated into the board. The capacity, commercial model, and dimensions of the author's installed battery have not been confirmed; Adafruit 1578 is not presented as a drop-in replacement.
 
-- [Produto SpotPear](https://spotpear.com/shop/ESP32-S3-N16R8-AI-DeepSeek-XiaoZhi-XiaGe-Qwen-DouBao-1.28-inch-Round-LCD-BOX-TouchScreen.html)
-- [Guia e recursos do fabricante](https://spotpear.com/wiki/ESP32-S3-N16R8-AI-DeepSeek-XiaoZhi-XiaGe-Qwen-DouBao-1.28-inch-Round-LCD-BOX-TouchScreen.html)
-- [Esquema elétrico](https://cdn-static.spotpear.com/uploads/picture/learn/ESP32/ESP32-S3-LCD-1.28-BOX-THIN/ESP32S3-1.28inch-BOX.pdf)
-- [Firmware de referência da placa](https://github.com/78/xiaozhi-esp32/tree/main/main/boards/spotpear/sp-esp32-s3-1.28-box)
+- [SpotPear product](https://spotpear.com/shop/ESP32-S3-N16R8-AI-DeepSeek-XiaoZhi-XiaGe-Qwen-DouBao-1.28-inch-Round-LCD-BOX-TouchScreen.html)
+- [Manufacturer guide and resources](https://spotpear.com/wiki/ESP32-S3-N16R8-AI-DeepSeek-XiaoZhi-XiaGe-Qwen-DouBao-1.28-inch-Round-LCD-BOX-TouchScreen.html)
+- [Schematic](https://cdn-static.spotpear.com/uploads/picture/learn/ESP32/ESP32-S3-LCD-1.28-BOX-THIN/ESP32S3-1.28inch-BOX.pdf)
+- [Board reference firmware](https://github.com/78/xiaozhi-esp32/tree/main/main/boards/spotpear/sp-esp32-s3-1.28-box)
 
-## Bateria no XIAO: detalhe importante
+## XIAO battery sensing
 
-O pad D16/GPIO10 recebe a identificação ADC_BAT no pinout do XIAO Plus; isso não dispensa o divisor externo descrito neste projeto. Não copiar fatores de divisores de outras placas de display que usam o XIAO como módulo. O esquema do Plus e o da placa de display são coisas diferentes.
+The XIAO Plus pinout labels D16/GPIO10 as ADC_BAT. That label does not replace the external divider specified here. Do not copy divider ratios from display carrier boards that happen to use a XIAO module; their schematics describe different circuitry.
 
-Ligue a bateria somente nos pads BAT+/BAT− previstos pelo fabricante, nunca no 3V3. Verifique a polaridade real do conector, mesmo que ele encaixe. O módulo de tela da proposta usa 3V3; o pino 5V do XIAO não fornece 5V quando alimentado apenas pela bateria, conforme o guia oficial.
+Connect the battery only to the manufacturer's BAT+/BAT− pads, never to 3V3. Verify actual connector polarity even if it physically fits. The proposed display uses 3V3: the XIAO's 5V pin does not supply 5V when running from the battery alone, as stated in the official guide.

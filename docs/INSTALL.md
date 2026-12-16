@@ -1,26 +1,26 @@
-# Instalação
+# Installation
 
 ## Arduino IDE 2
 
-O sketch está em `firmware/MTGLifeCounter/MTGLifeCounter.ino`. Abra o arquivo e mantenha os headers da pasta juntos.
+Open `firmware/MTGLifeCounter/MTGLifeCounter.ino` and keep all files in the sketch folder together.
 
-Instale em **Boards Manager**: `esp32 by Espressif Systems` **3.3.12**. Se necessário, adicione em **File → Preferences → Additional boards manager URLs**:
+Install `esp32 by Espressif Systems` **3.3.12** in **Boards Manager**. If needed, add this URL under **File → Preferences → Additional boards manager URLs**:
 
 ```text
 https://espressif.github.io/arduino-esp32/package_esp32_index.json
 ```
 
-Em **Library Manager**, instale:
+Install these libraries in **Library Manager**:
 
-| Biblioteca | Versão da compilação de referência |
+| Library | Reference version |
 |---|---|
 | Adafruit GFX Library | 1.11.11 |
 | Adafruit GC9A01A | 1.1.1 |
 | Adafruit BusIO | 1.17.0 |
 
-Em `BoardConfig.h`, o valor padrão de `MTG_BOARD` é `0` para SpotPear. Troque para `1` somente na montagem XIAO com as [ligações documentadas](../hardware/WIRING.md).
+`BoardConfig.h` defaults to `MTG_BOARD 0` for SpotPear. Change it to `1` only for the XIAO assembly described in the [wiring guide](../hardware/WIRING.md).
 
-| Opção em Tools | Valor |
+| Tools option | Value |
 |---|---|
 | Board | ESP32S3 Dev Module |
 | USB CDC On Boot | Enabled |
@@ -29,9 +29,9 @@ Em `BoardConfig.h`, o valor padrão de `MTG_BOARD` é `0` para SpotPear. Troque 
 | PSRAM | OPI PSRAM |
 | Upload Speed | 115200 |
 | Erase All Flash Before Sketch Upload | Disabled |
-| Partition Scheme | Manter a tabela usada antes; a padrão com aplicativo de 1,2 MB é suficiente |
+| Partition Scheme | Keep the previous table; the default 1.2 MB application partition is sufficient |
 
-Selecione **Tools → Port** e clique **Upload**. O código configura explicitamente os GPIOs, por isso esta seleção genérica é usada para compilar os dois perfis. Ela não substitui a escolha correta do perfil no código.
+Select **Tools → Port**, then click **Upload**. The firmware configures GPIOs explicitly, so the generic board selection is used to compile both profiles. This does not replace selecting the correct profile in the code.
 
 ## Arduino CLI
 
@@ -40,26 +40,26 @@ arduino-cli core update-index --additional-urls https://espressif.github.io/ardu
 arduino-cli core install esp32:esp32@3.3.12 --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
 arduino-cli lib install 'Adafruit GFX Library@1.11.11' 'Adafruit GC9A01A@1.1.1' 'Adafruit BusIO@1.17.0'
 
-# SpotPear original
+# Original SpotPear
 arduino-cli compile --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc,FlashSize=16M,PSRAM=opi,UploadSpeed=115200 firmware/MTGLifeCounter
 
-# XIAO Plus com a fiação proposta
+# XIAO Plus with the proposed wiring
 arduino-cli compile --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc,FlashSize=16M,PSRAM=opi,UploadSpeed=115200 --build-property 'compiler.cpp.extra_flags=-DMTG_BOARD=1' firmware/MTGLifeCounter
 ```
 
-Para enviar, use a mesma FQBN e porta encontrada por `arduino-cli board list`. Não há arquivo de som, cartão SD ou segredo de API para configurar.
+Use the same FQBN when uploading and select the port reported by `arduino-cli board list`. No audio files, SD card, or API credentials are required.
 
-## Ubuntu: porta serial
+## Ubuntu serial-port troubleshooting
 
-- **Permission denied:** `sudo usermod -aG dialout "$USER"`; encerre e inicie a sessão para aplicar.
-- **No such file or directory:** reconecte e confira **Tools → Port**; `/dev/ttyACM0` pode mudar.
-- **Port busy:** feche outro monitor serial ou programa usando a porta.
-- Falha de entrada no bootloader: use o procedimento BOOT/RESET indicado pelo fabricante da sua placa.
+- **Permission denied:** run `sudo usermod -aG dialout "$USER"`, then sign out and back in.
+- **No such file or directory:** reconnect the device and check **Tools → Port**; `/dev/ttyACM0` may change.
+- **Port busy:** close other serial monitors or programs using that port.
+- Bootloader entry failure: follow the board manufacturer's BOOT/RESET procedure.
 
-## Preservar a partida
+## Preserve a saved game
 
-O firmware mantém `magic-v2` / `match-v4`. Não apague a flash nem altere a tabela de partições sem um motivo. Importações V2/V3 continuam disponíveis. Cores antigas são normalizadas para seis cores; não se sorteiam cores ao continuar uma partida.
+The firmware retains `magic-v2` / `match-v4`. Avoid erasing flash or changing the partition layout unnecessarily. V2/V3 imports remain available. Older colors are normalized to six choices; continuing a game does not randomize colors.
 
-## Calibração e primeira verificação
+## First hardware check
 
-Confira tela, orientação, toque, leitura de bateria e comportamento físico do BOOT. No XIAO, valide também a polaridade do backlight. A compilação não detecta fios trocados ou diferenças entre revisões do painel.
+Check display orientation, colors, touch, battery readings, and BOOT behavior. On XIAO, also verify backlight polarity. Compilation cannot detect swapped wires or panel-revision differences.

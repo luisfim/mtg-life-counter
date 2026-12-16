@@ -1,26 +1,26 @@
-# Ligações
+# Wiring
 
-## Perfil 0: SpotPear original
+## Profile 0: original SpotPear
 
-Padrão de `BoardConfig.h`; não requer alterações na placa montada.
+The default in `BoardConfig.h`. No rewiring of the assembled board is required.
 
-| Sinal | GPIO ESP32-S3 |
+| Signal | ESP32-S3 GPIO |
 |---|---:|
 | LCD SCK / MOSI / CS | 4 / 2 / 5 |
 | LCD DC / RESET / backlight | 47 / 38 / 42 |
 | Touch SDA / SCL | 11 / 7 |
 | Touch IRQ / RESET | 12 / 6 |
-| Voltar / BOOT | 0 |
-| Medição de bateria | 1 |
-| Latch de alimentação | 3 |
+| Back / BOOT | 0 |
+| Battery ADC | 1 |
+| Power latch | 3 |
 
-Backlight ativo em LOW. GPIO3 mantém a energia conforme o firmware de referência. O botão físico de energia é controlado pelo circuito SAM8108.
+Backlight is active LOW. GPIO3 maintains power as in the board reference firmware. The physical power button is controlled by the SAM8108 circuit.
 
-## Perfil 1: XIAO ESP32-S3 Plus + Waveshare 1.28inch Touch LCD
+## Profile 1: XIAO ESP32-S3 Plus + Waveshare 1.28inch Touch LCD
 
-**Proposta com compilação verificada; ainda não montada/testada fisicamente.** Os números abaixo são GPIOs do ESP32, não a numeração D da placa. Altere o padrão de `MTG_BOARD` para `1` ou compile com `-DMTG_BOARD=1`.
+**Compilation verified; physical assembly not yet tested.** GPIO numbers are ESP32 pins, not XIAO D labels. Change the `MTG_BOARD` default to `1`, or compile with `-DMTG_BOARD=1`.
 
-| Pino da tela / função | Pino XIAO | GPIO |
+| Display pin / function | XIAO pin | GPIO |
 |---|---|---:|
 | VCC | 3V3 | — |
 | GND | GND | — |
@@ -34,26 +34,26 @@ Backlight ativo em LOW. GPIO3 mantém a energia conforme o firmware de referênc
 | TP SCL | D5 | 6 |
 | TP INT | D6 | 43 |
 | TP RST | D7 | 44 |
-| Botão voltar | BOOT, ou botão externo entre GPIO0 e GND | 0 |
-| Ponto médio do divisor de bateria | D16 / ADC_BAT | 10 |
+| Back button | BOOT, or an external button between GPIO0 and GND | 0 |
+| Battery divider midpoint | D16 / ADC_BAT | 10 |
 
-### Divisor de bateria
+### Battery divider
 
-| Conexão | Destino |
+| Connection | Destination |
 |---|---|
-| BAT+ | resistor R1 de 100 kΩ |
-| Outra ponta de R1 | ponto de medição no GPIO10 e ponta de R2 |
-| Outra ponta de R2 de 100 kΩ | GND / BAT− |
+| BAT+ | One end of 100 kΩ resistor R1 |
+| Other end of R1 | GPIO10 measurement point and one end of R2 |
+| Other end of 100 kΩ resistor R2 | GND / BAT− |
 
-Com 4,2 V na célula, o ponto de medição fica em aproximadamente 2,1 V. `DIY_BATTERY_DIVIDER=2.0` corresponde a essa ligação. O ADC usa `analogReadMilliVolts`; a curva percentual é aproximada e pode ser calibrada em `Battery.h`.
+At a 4.2 V cell voltage, the measurement point is approximately 2.1 V. `DIY_BATTERY_DIVIDER=2.0` matches this circuit. The ADC uses `analogReadMilliVolts`; the percentage curve is approximate and can be calibrated in `Battery.h`.
 
-### Sequência de montagem
+### Assembly sequence
 
-1. Confira a revisão e o pinout das placas recebidas. Mantenha a bateria desconectada enquanto monta as ligações.
-2. Ligue tela/touch à placa conforme a tabela; use os sinais rotulados da tela, não uma ordem de cores de fios presumida.
-3. Teste inicialmente por USB com `MTG_BOARD=1`.
-4. Confira toque, vermelho/azul/verde, orientação e backlight. Os parâmetros `SCREEN_MADCTL`, `DISPLAY_INVERT`, `TOUCH_FLIP_X/Y`, `TOUCH_SWAP` e a polaridade do BL estão em `BoardConfig.h` para alinhar ao módulo real.
-5. Adicione o divisor e confira a leitura; depois conecte uma bateria protegida compatível nos pads indicados pelo fabricante. Verifique polaridade antes de energizar.
-6. Só defina furos e fixação da carcaça depois dos testes de bancada.
+1. Verify the revision and pinout of the boards received. Disconnect the battery while wiring.
+2. Connect display/touch using the table and labeled signals; do not assume wire colors define a pin order.
+3. Test over USB first with `MTG_BOARD=1`.
+4. Check touch, red/blue/green, orientation, and backlight. `SCREEN_MADCTL`, `DISPLAY_INVERT`, `TOUCH_FLIP_X/Y`, `TOUCH_SWAP`, and BL polarity are configurable in `BoardConfig.h`.
+5. Add the divider and check readings, then connect a compatible protected battery to the manufacturer-designated pads. Check polarity before applying power.
+6. Finalize enclosure openings and mounting only after bench testing.
 
-Não há Wi-Fi, Bluetooth ou áudio iniciados pelo programa. A alimentação e os limites elétricos continuam dependendo das placas escolhidas. A função do botão BOOT não é um circuito de corte de bateria; uma chave física é uma peça independente.
+The program does not start Wi-Fi, Bluetooth, or audio. Power behavior and electrical limits depend on the chosen boards. BOOT is not a battery-disconnect circuit; a physical power switch is a separate component.

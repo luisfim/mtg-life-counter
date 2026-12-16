@@ -1,7 +1,7 @@
-# Contribuir
+# Contributing
 
-Descreva o comportamento observado e o esperado, a placa/tela e o valor de `MTG_BOARD`. Para alterações de hardware, informe a revisão e a fonte do pinout.
+Describe observed and expected behavior, board/display models, and the `MTG_BOARD` value. For hardware changes, include the revision and pinout source.
 
-Execute `bash tests/run.sh` e compile o sketch com o core ESP32 3.3.12 e as bibliotecas fixadas no guia de instalação. Testes no computador não validam fiação, encaixe, toque real ou duração de bateria.
+Run `bash tests/run.sh` and compile the sketch with ESP32 core 3.3.12 and the library versions in the installation guide. Desktop tests do not validate wiring, physical fit, touch behavior, or battery runtime.
 
-A interface e a documentação principal estão em português. Preserve a separação das regras em `MagicCore.h` e mantenha sons e jogos externos ao escopo deste repositório.
+Documentation and the on-device interface are in English. Keep rules separate in `MagicCore.h`, and keep sound effects and unrelated games outside this repository's scope.
