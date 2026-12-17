@@ -10,7 +10,8 @@ View view=View::Home,history[12];int historyN=0;
 Match match={};Preferences store;
 bool hasMatch=false,nvsOK=false,saveOK=true,needsSave=false,redraw=true;
 bool autoDim=true,dimmed=false;
-uint8_t brightness=70;
+uint8_t brightness=65; // Maps to the previous 70% physical backlight duty.
+void applyBrightness(){backlight(brightnessToHardware(brightness,dimmed));}
 uint16_t colorPalette[]={0xf800,0x07e0,0x2104,0xffff,0x001f,0x8410};
 int powerCount=1,toughCount=1,genericCount=0;
 bool dieAnimating=false;uint32_t dieAt=0,animFrameAt=0;String dieFinal;
@@ -20,6 +21,7 @@ bool poisonMode=false;
 int rouletteSeat=0,rouletteStep=0,rouletteSteps=0;
 uint32_t rouletteNext=0;
 int die=0;String dieResult="--";
+uint64_t paintedGameSecond=0,paintedTurnSecond=0;
 uint32_t lastTick=0,lastPaint=0,lastInteraction=0,lastSave=0,lastPoll=0,lastGood=0;
 bool finger=false,buttonRaw=false,buttonStable=false,gestureMutated=false;
 uint32_t heldAt=0,lastRepeat=0,buttonChanged=0,buttonAt=0;
@@ -69,9 +71,9 @@ bool saveMatch(){
 }
 void saveConfig(){
   if(!nvsOK)return;
-  store.putUChar("light",brightness);store.putBool("dim",autoDim);
+  store.putUChar("light-ui",brightness);store.putUChar("light",brightnessToHardware(brightness));store.putBool("dim",autoDim);
 }
-void activity(){lastInteraction=millis();if(dimmed){dimmed=false;backlight(brightness);}redraw=true;}
+void activity(){lastInteraction=millis();if(dimmed){dimmed=false;applyBrightness();}redraw=true;}
 void go(View v,bool push=true){
   clockTick();if(view==View::Main)saveMatch();
   if(view==View::PairCounter){powerCount=toughCount=1;}
@@ -239,7 +241,9 @@ void draw(){
     label(120,138,"Time: "+elapsedText(match.playerMs[statsPlayer]),1);label(120,159,"Turns started: "+String(match.turns[statsPlayer]),1);
     ui(121,44,178,56,25,"<",0x2945,1);ui(122,140,178,56,25,">",0x2945,1);backUi();break;
   }
-  drawBattery();circularMask();present();redraw=false;lastPaint=millis();
+  drawBattery();circularMask();present();
+  paintedGameSecond=match.gameMs/1000;paintedTurnSecond=match.turnMs/1000;
+  redraw=false;lastPaint=millis();
 }
 String dieValue(){
  if(die==0)return rng(2)?"HEADS":"TAILS";
@@ -303,9 +307,9 @@ void action(int id,int step=1){
     break;
   case View::Dice:if(id>=90&&id<94&&!dieAnimating){die=id-90;roll();}break;
   case View::Settings:
-    if(id==113)brightness=max(30,(int)brightness-10);if(id==114)brightness=min(100,(int)brightness+10);
+    if(id==113)brightness=max(0,(int)brightness-10);if(id==114)brightness=min(100,(int)brightness+10);
     if(id==115)autoDim=!autoDim;
-    saveConfig();backlight(brightness);break;
+    saveConfig();applyBrightness();break;
   case View::Stats:
     if(id==121)statsPlayer=(statsPlayer+match.players-1)%match.players;if(id==122)statsPlayer=(statsPlayer+1)%match.players;break;
   default:break;
@@ -321,10 +325,10 @@ void pollTouch(uint32_t now){
   }
   lastGood=now;
   if(down){
-    tx=x;ty=y;
+    bool moved=x!=tx||y!=ty;tx=x;ty=y;
     if(!finger){finger=true;heldAt=lastRepeat=now;startX=x;startY=y;pressed=targetAt(x,y);gestureMutated=false;heldLifeDelta=0;activity();
       if(repeatable(pressed))action(pressed);
-    }else{lastInteraction=now;redraw=true;}
+    }else{lastInteraction=now;if(moved)redraw=true;}
     if(finger&&repeatable(pressed)&&targetAt(tx,ty)==pressed&&now-heldAt>=500&&now-lastRepeat>=180){
       lastRepeat=now;action(pressed,repeatLife(pressed)&&now-heldAt>=1800?10:1);
       if(needsSave&&now-lastSave>=2000)saveMatch();
@@ -360,7 +364,9 @@ void pollPhysical(uint32_t now){
 void magicBegin(){
   hardwareBegin();nvsOK=store.begin("magic-v2",false);saveOK=nvsOK;
   if(nvsOK){
-    brightness=constrain(store.getUChar("light",70),30,100);
+    brightness=store.getBytesLength("light-ui")==1
+      ?constrain(store.getUChar("light-ui",65),0,100)
+      :brightnessFromHardware(constrain(store.getUChar("light",70),30,100));
     autoDim=store.getBool("dim",true);
     if(store.getBytesLength("match-v4")==sizeof(SavedMatch)){
       SavedMatch data;if(store.getBytes("match-v4",&data,sizeof(data))==sizeof(data)&&validSaved(data)){match=data.match;hasMatch=true;}
@@ -379,7 +385,7 @@ void magicBegin(){
   if(hasMatch){for(int p=0;p<4;p++)match.color[p]%=6;}
   batteryBegin();
   view=View::Home;historyN=0;finger=false;pressed=-1;
-  backlight(brightness);lastTick=lastInteraction=lastSave=millis();draw();
+  applyBrightness();lastTick=lastInteraction=lastSave=millis();draw();
   Serial.println("MTG Life Counter ready. Short BOOT: back. Long BOOT: contextual confirmation.");
 }
 void magicLoop(){
@@ -392,9 +398,13 @@ void magicLoop(){
     }else{showMain();lastTick=millis();}
   }
   animationTick(now);int oldBattery=batteryPercent;batteryTick();if(oldBattery!=batteryPercent)redraw=true;
-  if(autoDim&&!dimmed&&now-lastInteraction>=60000){dimmed=true;backlight(brightness*75/100);}
-  if(!autoDim&&dimmed){dimmed=false;backlight(brightness);}
+  if(autoDim&&!dimmed&&now-lastInteraction>=60000){dimmed=true;applyBrightness();}
+  if(!autoDim&&dimmed){dimmed=false;applyBrightness();}
   if(hasMatch&&view==View::Main&&!finger&&now-lastSave>=30000)saveMatch();
-  if(view==View::Main&&now-lastPaint>=1000)redraw=true;
-  if(redraw&&now-lastPaint>=25)draw();delay(4);
+  // Redraw clocks when a displayed second changes; update time every loop.
+  if(hasMatch&&view==View::Main&&(match.gameMs/1000!=paintedGameSecond||match.turnMs/1000!=paintedTurnSecond))redraw=true;
+  if(redraw&&now-lastPaint>=25)draw();
+  // Yield more on static screens, without putting the chip to sleep.
+  bool responsive=finger||buttonRaw||view==View::Roulette||dieAnimating;
+  delay(responsive?4:16);
 }

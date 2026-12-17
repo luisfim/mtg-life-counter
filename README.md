@@ -22,9 +22,17 @@ A standalone **Magic: The Gathering** life counter for ESP32-S3, featuring a rou
 - Animated coin, d6, d20, and planar die rolls; selecting a die starts the roll.
 - A generic counter and a power/toughness (+1/+1) counter, both supporting negative values.
 - Saved-game persistence with a Continue option.
-- Estimated battery percentage on every screen and optional gentle dimming after 60 seconds.
+- Estimated battery percentage on every screen, with the original SpotPear's previous 90% mapped to 100%.
+- Brightness controls from 0–100%, mapped to a visible physical range of 15–100%, plus optional gentle dimming after 60 seconds.
+- Power-saving 160 MHz CPU clock and screen updates driven by changes, while timers remain based on elapsed time.
 
 This repository contains **only the MTG life counter and its supporting tools**. It includes no other games, sound effects, microphone support, or AI assistant features. Documentation and on-device UI are in English.
+
+## Power and battery
+
+The firmware reduces CPU frequency to 160 MHz, avoids redundant screen redraws, and keeps networking and unused audio hardware off. The new brightness scale preserves a visible minimum, including during automatic dimming. Existing saved brightness settings are migrated without changing the previous physical brightness.
+
+The 90% → 100% battery-display adjustment applies only to the original SpotPear profile; the proposed XIAO build retains its own voltage curve. This is an estimate adjustment, not extra battery capacity. See [power behavior, calibration details, and hardware checks](docs/POWER.md). Battery runtime gains have not yet been measured.
 
 ## Hardware: four main parts
 
@@ -62,7 +70,7 @@ See the [full installation guide, CLI commands, and Ubuntu troubleshooting](docs
 bash tests/run.sh
 ```
 
-Tests cover life, commander damage, poison, rounds, save migration, orientation, navigation, counters, dice, and battery conversion. CI runs native tests and compiles both hardware profiles.
+Tests cover life, commander damage, poison, rounds, save migration, orientation, navigation, counters, dice, battery conversion, brightness migration and limits, event-driven rendering, and elapsed-time behavior across pauses and timer wraparound. CI runs native tests and compiles both hardware profiles.
 
 The `match-v4` save format and `magic-v2` namespace are preserved, including V2/V3 migration. Life/damage changes are saved when an adjustment ends and when entering menus; active-game timers are saved every 30 seconds. A sudden power cut can lose that last interval of timer progress.
 

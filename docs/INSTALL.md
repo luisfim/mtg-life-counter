@@ -63,3 +63,9 @@ The firmware retains `magic-v2` / `match-v4`. Avoid erasing flash or changing th
 ## First hardware check
 
 Check display orientation, colors, touch, battery readings, and BOOT behavior. On XIAO, also verify backlight polarity. Compilation cannot detect swapped wires or panel-revision differences.
+
+## Power-saving update
+
+No new libraries are needed. The firmware sets the CPU to 160 MHz before peripheral initialization; check `CPU: 160 MHz (power saving)` in Serial Monitor at 115200 baud. The menu still opens directly into Magic. Match saves and record formats remain unchanged; keep **Erase All Flash Before Sketch Upload: Disabled**.
+
+Brightness now displays 0–100%, corresponding to a physical 15–100% PWM range. Old settings are converted on load. On SpotPear only, the previous battery reference of 90% now displays 100%; the XIAO millivolt curve is unchanged. See [power and battery checks](POWER.md).

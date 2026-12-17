@@ -25,7 +25,8 @@ struct SerialClass{void begin(int){} template<class... T> void printf(const char
 #define portMAX_DELAY 0xffffffffu
 #define pdTRUE 1
 #define pdPASS 1
-inline void pinMode(int,int){}inline void digitalWrite(int,int){}inline int digitalRead(int){return HIGH;}
+inline bool pinWritten[49]={};inline int pinLevels[49]={};
+inline void pinMode(int,int){}inline void digitalWrite(int pin,int value){pinWritten[pin]=true;pinLevels[pin]=value;}inline int digitalRead(int){return HIGH;}
 inline int digitalPinToInterrupt(int n){return n;}inline void attachInterrupt(int,void(*)(),int){}
 inline bool ledcAttach(int,int,int){return true;}inline void ledcWrite(int,int){}
 #define ADC_11db 3
@@ -37,4 +38,4 @@ inline void analogSetPinAttenuation(int,int){}
 using boolean=bool;
 class __FlashStringHelper;
 using std::swap;
-inline int analogReadMilliVolts(int){return 1900;}
+inline int fakeMillivolts=1900;inline int analogReadMilliVolts(int){return fakeMillivolts;}

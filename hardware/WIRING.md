@@ -56,4 +56,4 @@ At a 4.2 V cell voltage, the measurement point is approximately 2.1 V. `DIY_BATT
 5. Add the divider and check readings, then connect a compatible protected battery to the manufacturer-designated pads. Check polarity before applying power.
 6. Finalize enclosure openings and mounting only after bench testing.
 
-The program does not start Wi-Fi, Bluetooth, or audio. Power behavior and electrical limits depend on the chosen boards. BOOT is not a battery-disconnect circuit; a physical power switch is a separate component.
+The program does not start Wi-Fi, Bluetooth, or audio. The original SpotPear profile also disables its integrated amplifier and places its codec in standby; those shutdown-only accesses do not run on the XIAO profile. Power behavior and electrical limits depend on the chosen boards. BOOT is not a battery-disconnect circuit; a physical power switch is a separate component.

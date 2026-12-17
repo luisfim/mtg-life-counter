@@ -6,6 +6,8 @@ trap 'rm -rf "$out"' EXIT
 g++ -std=c++17 -Wall -Wextra tests/test_core.cpp -o "$out/core"
 "$out/core"
 for profile in 0 1; do
- g++ -std=c++17 -Itests/stubs -DMTG_BOARD="$profile" tests/test_app.cpp -o "$out/app"
- "$out/app"
+ for suite in app power; do
+  g++ -std=c++17 -Itests/stubs -DMTG_BOARD="$profile" "tests/test_${suite}.cpp" -o "$out/$suite"
+  "$out/$suite"
+ done
 done
